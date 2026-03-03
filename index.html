@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan OOP Dart - DANDI CARTER</title>
+
+<style>
+:root{
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --text:#2c3e50;
+  --accent:#ff6b6b;
+  --codebg:#1e1e1e;
+  --codecolor:#00ff88;
+}
+
+body.dark{
+  --bg:#121212;
+  --card:#1e1e1e;
+  --text:#f1f1f1;
+  --accent:#ff6b6b;
+  --codebg:#000000;
+  --codecolor:#00ff88;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header{
+  background: linear-gradient(135deg, #4e73df, #1cc88a);
+  color:white;
+  padding:30px;
+  text-align:center;
+}
+header h1{
+  margin:0;
+}
+
+.container{
+  display:flex;
+  max-width:1200px;
+  margin:auto;
+}
+
+nav{
+  width:250px;
+  padding:20px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:auto;
+  background:var(--card);
+  box-shadow:2px 0 10px rgba(0,0,0,0.05);
+}
+
+nav h3{
+  margin-top:0;
+}
+
+nav a{
+  display:block;
+  margin:8px 0;
+  text-decoration:none;
+  color:var(--text);
+}
+
+nav a:hover{
+  color:var(--accent);
+}
+
+main{
+  flex:1;
+  padding:30px;
+}
+
+section{
+  background:var(--card);
+  padding:25px;
+  margin-bottom:30px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+section h2::before{
+  counter-increment:section;
+  content:counter(section) ". ";
+  font-weight:bold;
+}
+
+body{
+  counter-reset:section;
+}
+
+pre{
+  background:var(--codebg);
+  color:var(--codecolor);
+  padding:15px;
+  border-radius:8px;
+  overflow-x:auto;
+}
+
+button{
+  background: linear-gradient(45deg,#4e73df,#1cc88a);
+  border:none;
+  color:white;
+  padding:8px 14px;
+  border-radius:20px;
+  cursor:pointer;
+}
+button:hover{
+  opacity:0.85;
+}
+
+.toggle{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:black;
+  color:white;
+  padding:6px 12px;
+  border-radius:20px;
+  cursor:pointer;
+}
+section:nth-child(even){
+  border-left: 5px solid var(--accent);
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+@media (max-width: 768px) {
+
+  .container {
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+    height: auto;
+    position: relative;
+    box-shadow: none;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleMode()">🌙 / ☀</div>
+
+<header>
+<h1>LAPORAN OBJECT ORIENTED PROGRAMMING (OOP)</h1>
+<p>DANDI CARTER | 221410115</p>
+</header>
+
+<div class="container">
+
+<nav>
+<h3>Daftar Isi</h3>
+<a href="#pendahuluan">Pendahuluan</a>
+<a href="#class">Class & Object</a>
+<a href="#constructor">Constructor</a>
+<a href="#validasi">Validasi Data</a>
+<a href="#encapsulation">Encapsulation</a>
+<a href="#named">Named Parameter</a>
+<a href="#bonus">Tugas Bonus</a>
+<a href="#kesimpulan">Kesimpulan</a>
+</nav>
+
+<main>
+
+<section id="pendahuluan">
+<h2>Pendahuluan</h2>
+<p>
+Object Oriented Programming (OOP) merupakan paradigma pemrograman yang berfokus pada objek sebagai inti sistem.
+Dalam bahasa Dart, konsep ini sangat penting terutama dalam pengembangan aplikasi berbasis Flutter.
+Pendekatan OOP membuat sistem lebih terstruktur, modular, serta mudah dikembangkan.
+</p>
+</section>
+
+<section id="class">
+<h2>Class dan Object</h2>
+<pre>
+class Car {
+  String? model;
+  String? color;
+
+  void start() {
+    print('Car started!');
+  }
+}
+
+void main() {
+  Car myCar = Car();
+  myCar.model = "Sedan";
+  myCar.start();
+  print(myCar.model);
+}
+</pre>
+<button onclick="window.open('https://dartpad.dev','_blank')">Jalankan 🚀</button>
+</section>
+
+<section id="constructor">
+<h2>Constructor</h2>
+<pre>
+class Car {
+  String model;
+  String color;
+
+  Car(this.model, this.color);
+}
+
+void main() {
+  Car c = Car('Toyota','Red');
+  print(c.model);
+}
+</pre>
+<button onclick="window.open('https://dartpad.dev','_blank')">Jalankan 🚀</button>
+</section>
+
+<section id="validasi">
+<h2>Validasi Data</h2>
+<pre>
+class Mahasiswa {
+  String nama;
+  double ipk;
+
+  Mahasiswa(this.nama,this.ipk){
+    if(ipk<0 || ipk>4){
+      throw ArgumentError('IPK salah');
+    }
+  }
+}
+
+void main(){
+  Mahasiswa m = Mahasiswa('Dandi',3.8);
+  print(m.nama);
+}
+</pre>
+<button onclick="window.open('https://dartpad.dev','_blank')">Jalankan 🚀</button>
+</section>
+
+<section id="encapsulation">
+<h2>Encapsulation</h2>
+<pre>
+class Person{
+  String _name;
+  Person(this._name);
+
+  String getName(){
+    return _name;
+  }
+}
+
+void main(){
+  Person p = Person('Dandi');
+  print(p.getName());
+}
+</pre>
+<button onclick="window.open('https://dartpad.dev','_blank')">Jalankan 🚀</button>
+</section>
+
+<section id="named">
+<h2>Named Parameter Constructor</h2>
+<pre>
+class Produk{
+  final String id;
+  final String nama;
+
+  Produk({required this.id, required this.nama});
+}
+
+void main(){
+  Produk p = Produk(id:'P01',nama:'Laptop');
+  print(p.nama);
+}
+</pre>
+<button onclick="window.open('https://dartpad.dev','_blank')">Jalankan 🚀</button>
+</section>
+
+<section id="bonus">
+<h2>Tugas Bonus - Class Hewan</h2>
+<pre>
+class Hewan{
+  String nama;
+  Hewan(this.nama);
+
+  void bersuara(){
+    print('$nama bersuara');
+  }
+}
+
+void main(){
+  Hewan kucing = Hewan('Kucing');
+  kucing.bersuara();
+}
+</pre>
+<button onclick="window.open('https://dartpad.dev','_blank')">Jalankan 🚀</button>
+</section>
+
+<section id="kesimpulan">
+<h2>Kesimpulan</h2>
+<p>
+Berdasarkan implementasi yang telah dibuat, dapat disimpulkan bahwa OOP dalam Dart
+mempermudah pengembangan aplikasi yang terstruktur dan modular.
+Konsep seperti class, constructor, encapsulation, dan validasi data
+membantu meningkatkan kualitas serta keamanan kode.
+</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+Mini Journal OOP - DANDI CARTER (221410115)
+</footer>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
